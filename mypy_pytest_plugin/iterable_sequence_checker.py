@@ -47,7 +47,7 @@ class IterableSequenceChecker(CheckerWrapper):
     def _display_error_message(
         self, expected_type: Type, argument_type: Type, context: Context
     ) -> None:
-        self.fail(
+        self.note(
             f"Argument has type {format_type(argument_type, self.checker.options)}; expected {format_type(expected_type, self.checker.options)}.",
             context=context,
             code=ITERABLE_SEQUENCE,

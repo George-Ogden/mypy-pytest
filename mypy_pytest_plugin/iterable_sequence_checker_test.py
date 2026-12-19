@@ -1,10 +1,12 @@
+import re
+
 from mypy.nodes import CallExpr
 
 from .iterable_sequence_checker import IterableSequenceChecker
-from .test_utils import check_error_messages, get_error_messages, parse
+from .test_utils import get_error_messages, parse
 
 
-def _check_iterable_sequence_call_test_body(defs: str, *, errors: list[str] | None = None) -> None:
+def _check_iterable_sequence_call_test_body(defs: str, *, error: bool = False) -> None:
     parse_result = parse(defs)
     call = parse_result.defs["call"]
     assert isinstance(call, CallExpr)
@@ -15,7 +17,8 @@ def _check_iterable_sequence_call_test_body(defs: str, *, errors: list[str] | No
     IterableSequenceChecker(checker).check_iterable_sequence_call(call)
 
     messages = get_error_messages(checker)
-    check_error_messages(messages, errors=errors)
+    match = re.search(r"note:.*`iter\(\)`", messages) is not None
+    assert match == error, messages
 
 
 def test_check_iterable_sequence_no_args() -> None:
@@ -76,7 +79,7 @@ def test_check_iterable_sequence_one_arg_iterable_sequence() -> None:
 
         call = foo(x=[12])
         """,
-        errors=["iterable-sequence"],
+        error=True,
     )
 
 
@@ -90,7 +93,7 @@ def test_check_iterable_sequence_many_args_iterable_sequence_mix() -> None:
 
         call = foo(iter([32]), z="abcd", y=[0.0, 1.0, 2.0])
         """,
-        errors=["iterable-sequence"],
+        error=True,
     )
 
 
@@ -148,7 +151,7 @@ def test_check_iterable_sequence_instance_method() -> None:
 
         call = Foo().foo([8])
         """,
-        errors=["iterable-sequence"],
+        error=True,
     )
 
 
@@ -164,7 +167,7 @@ def test_check_iterable_sequence_class_method() -> None:
 
         call = Foo().foo([9])
         """,
-        errors=["iterable-sequence"],
+        error=True,
     )
 
 
