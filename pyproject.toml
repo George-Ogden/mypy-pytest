@@ -21,6 +21,7 @@ dev = [
 test = [
   "anyio",  # Includes a plugin and is part of the other dev-dependencies.
   "inline-snapshot",
+  "more-itertools",  # Used in an integration test.
   "platformdirs>=4.12.0",
   "pytest>=9.0.0",
   "pytest-dbg ; python_full_version >= '3.11'",
