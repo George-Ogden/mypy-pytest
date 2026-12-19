@@ -64,7 +64,8 @@ class MockCallChecker[T: MethodContext | FunctionContext](abc.ABC):
         return node.type
 
     @abc.abstractmethod
-    def _lookup_symbol_table_node(self, fullname: str) -> SymbolTableNode | None: ...
+    def _lookup_symbol_table_node(self, fullname: str) -> SymbolTableNode | None:
+        raise NotImplementedError()
 
 
 @dataclass(frozen=True, slots=True)

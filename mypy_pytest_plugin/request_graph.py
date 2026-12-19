@@ -85,10 +85,14 @@ class RequestGraph(CheckerWrapper):
             for test_arg in requests
         ]
         original_requests.extend(
-            RequestNode.from_autouse_name(
-                autouse_name, module=fullname.module_name, checker=checker
-            )
+            node
             for autouse_name in autouse_names
+            if (
+                node := RequestNode.from_autouse_name(
+                    autouse_name, module=fullname.module_name, checker=checker
+                )
+            )
+            is not None
         )
         builder = RequestGraphBuilder(
             original_requests=original_requests,

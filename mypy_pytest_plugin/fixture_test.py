@@ -1,7 +1,7 @@
 from mypy.nodes import Decorator
 from mypy.subtypes import is_same_type
 from mypy.types import CallableType
-import pytest
+import pytest as pt
 
 from .fixture import Fixture, FixtureParser, FixtureScope
 from .test_utils import check_error_messages, get_error_messages, parse
@@ -113,7 +113,7 @@ def test_fixture_from_decorator_session_scope() -> None:
 
 
 def test_fixture_from_decorator_invalid_scope() -> None:
-    with pytest.raises(TypeError):
+    with pt.raises(TypeError):
         _fixture_from_decorator_test_body(
             """
             import pytest

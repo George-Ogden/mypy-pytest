@@ -139,7 +139,7 @@ class FixtureManager(CheckerWrapper):
             assert isinstance(autouse, LiteralType)
             return Fixture.from_type(
                 signature,
-                scope=cast(FixtureScope, scope.value),
+                scope=FixtureScope(cast(int, scope.value)),
                 autouse=cast(bool, autouse.value),
                 file=module.path,
                 is_generator=cast(bool, is_generator.value),

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import itertools
 from typing import Any
 
-import pytest
+import pytest as pt
 
 from .utils import cache_by_id, extract_singleton, filter_unique, strict_cast, strict_not_none
 
@@ -22,12 +22,12 @@ def test_strict_cast_union() -> None:
 
 def test_strict_cast_fail() -> None:
     x: int | str | None = 5
-    with pytest.raises(TypeError):
+    with pt.raises(TypeError):
         _: str | None = strict_cast(str | None, x)
 
 
 def test_extract_singleton_no_items() -> None:
-    with pytest.raises(ValueError):
+    with pt.raises(ValueError):
         extract_singleton(iter([]))
 
 
@@ -36,7 +36,7 @@ def test_extract_singleton_one_item() -> None:
 
 
 def test_extract_singleton_two_items() -> None:
-    with pytest.raises(ValueError):
+    with pt.raises(ValueError):
         extract_singleton(iter({1, 2}))
 
 
@@ -48,11 +48,11 @@ def test_strict_not_none_not_none() -> None:
 
 def test_strict_not_none_is_none() -> None:
     x: int | None = None
-    with pytest.raises(TypeError):
+    with pt.raises(TypeError):
         _: int = strict_not_none(x)
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "it, key, expected",
     [
         # empty
@@ -86,7 +86,7 @@ def count_to_n_twice(n: int) -> Iterable[int]:
         yield i
 
 
-@pytest.mark.parametrize("n", range(5))
+@pt.mark.parametrize("n", range(5))
 def test_unique_wrapper(n: int) -> None:
     assert list(count_to_n_twice(n)) == list(range(n))
 
