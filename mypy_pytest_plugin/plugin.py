@@ -1,6 +1,6 @@
 from collections.abc import Callable
 import functools
-from typing import Literal, cast
+from typing import Literal
 
 from mypy.checker import TypeChecker
 from mypy.nodes import CallExpr, Decorator, Expression, MemberExpr, MypyFile
@@ -8,6 +8,7 @@ from mypy.options import Options
 from mypy.plugin import AttributeContext, FunctionContext, FunctionSigContext, MethodContext, Plugin
 from mypy.types import CallableType, FunctionLike, Type
 
+from .decorator_owner import DecoratorContext
 from .defer import DeferralError, DeferralReason
 from .excluded_test_checker import ExcludedTestChecker
 from .fixture import Fixture
@@ -147,22 +148,21 @@ class PytestPlugin(Plugin):
         return argument.line != -1 and argument.end_line is not None
 
     def check_pytest_structure(self, ctx: MethodContext | FunctionContext) -> Type:
-        try:
-            return self._check_pytest_structure(ctx)
-        except DeferralError as e:
-            assert isinstance(ctx.api, TypeChecker)
-            ctx.api.defer_node(cast(Decorator, ctx.context), None)
-            if e.cause == DeferralReason.REQUIRED_WAIT:
-                self._deferred_tests.clear()
-            return ctx.default_return_type
-
-    def _check_pytest_structure(self, ctx: MethodContext | FunctionContext) -> Type:
-        if isinstance(ctx.context, Decorator) and isinstance(ctx.api, TypeChecker):
-            self._update_return_type(ctx.default_return_type, ctx.api)
-            updated_type = self._type_check_pytest_structure(ctx.context, checker=ctx.api)
-            if updated_type is not None:
-                return updated_type
+        if (context := DecoratorContext.from_context(ctx)) is not None:
+            try:
+                return self._check_pytest_structure(context)
+            except DeferralError as e:
+                context.checker.defer_node(context.decorator, None)
+                if e.cause == DeferralReason.REQUIRED_WAIT:
+                    self._deferred_tests.clear()
         return ctx.default_return_type
+
+    def _check_pytest_structure(self, context: DecoratorContext) -> Type:
+        self._update_return_type(context.default_return_type, context.checker)
+        updated_type = self._type_check_pytest_structure(context.decorator, checker=context.checker)
+        if updated_type is not None:
+            return updated_type
+        return context.default_return_type
 
     @classmethod
     def _update_return_type(cls, return_type: Type, checker: TypeChecker) -> None:
