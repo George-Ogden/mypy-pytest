@@ -50,3 +50,10 @@ def test_range_argument() -> None:
         raise NotImplementedError()
 
     cached_iterator(range)
+
+
+@pytest.mark.used_for_testing
+def test_iterable_sequence_package() -> None:
+    import more_itertools as mit
+
+    mit.all_equal([1, 2, 3])
