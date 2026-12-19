@@ -1,5 +1,6 @@
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
+import importlib.metadata
 import sys
 
 from mypy.argmap import map_formals_to_actuals
@@ -28,7 +29,10 @@ class IterableSequenceChecker(CheckerWrapper):
             and (def_ := expression_type.definition) is not None
         ):
             [module, *_] = def_.fullname.split(".", maxsplit=1) if def_ else [""]
-            return module in sys.stdlib_module_names
+            return (
+                module in sys.stdlib_module_names
+                or module in importlib.metadata.packages_distributions()
+            )
         return False
 
     def check_iterable_sequence_arguments(self, call: CallExpr) -> None:
