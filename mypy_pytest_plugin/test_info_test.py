@@ -2,7 +2,7 @@ from unittest import mock
 
 from mypy.nodes import FuncDef
 from mypy.types import CallableType
-import pytest
+import pytest as pt
 
 from .fixture_manager import FixtureManager
 from .test_info import TestInfo
@@ -282,7 +282,7 @@ def test_test_info_check_decorator_shared_argnames() -> None:
 
 
 def test_test_info_check_decorator_shared_argnames_beyond_limit() -> None:
-    with pytest.raises(TypeError):
+    with pt.raises(TypeError):
         _test_info_check_decorator_test_body(
             """
             import pytest
@@ -298,7 +298,7 @@ def test_test_info_check_decorator_shared_argnames_beyond_limit() -> None:
 
 
 def test_test_info_check_decorator_shared_argnames_as_dict() -> None:
-    with pytest.raises(TypeError):
+    with pt.raises(TypeError):
         _test_info_check_decorator_test_body(
             """
             import pytest

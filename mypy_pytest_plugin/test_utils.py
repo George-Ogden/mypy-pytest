@@ -255,7 +255,7 @@ def test_signature_custom_check_test_body[T: TestSignature, U: Expression](
     passes: bool,
     body: Callable[[T, U], None],
     *,
-    bound: type[U] = Expression,  # type: ignore[assignment]  # ruff: ignore[pytest-parameter-with-default-argument]
+    bound: type[U] = Expression,  # type: ignore[assignment]  # ruff: ignore[pytest-parameter-with-default-value]
 ) -> None:
     test_signature, val = get_signature_and_vals(defs)
     assert isinstance(val, bound)

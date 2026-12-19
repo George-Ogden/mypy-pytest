@@ -12,17 +12,6 @@ rules:
       - pattern-regex: '@dataclass\(\)'
     fix: "@dataclass"
 
-  - id: more-itertools-flatten
-    message: Replace calls to `itertools.chain.from_iterable` with
-      `more_itertools.flatten`.
-    languages:
-      - python
-    severity: ERROR
-    pattern: |
-      itertools.chain.from_iterable($X)
-    fix: |
-      mit.flatten($X)
-
   - id: empty-abstract-method
     languages:
       - python

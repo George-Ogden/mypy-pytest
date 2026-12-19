@@ -18,7 +18,8 @@ class TestSignature(abc.ABC):
         return type(other) is type(self) and self.fn_name == other.fn_name
 
     @abc.abstractmethod
-    def __len__(self) -> int: ...
+    def __len__(self) -> int:
+        raise NotImplementedError()
 
     @property
     def is_single(self) -> bool:
@@ -36,15 +37,18 @@ class TestSignature(abc.ABC):
 
     @property
     @abc.abstractmethod
-    def sequence_signature(self) -> CallableType: ...
+    def sequence_signature(self) -> CallableType:
+        raise NotImplementedError()
 
     @property
     @abc.abstractmethod
-    def test_case_signature(self) -> CallableType: ...
+    def test_case_signature(self) -> CallableType:
+        raise NotImplementedError()
 
     @property
     @abc.abstractmethod
-    def items_signature(self) -> CallableType: ...
+    def items_signature(self) -> CallableType:
+        raise NotImplementedError()
 
     def _check_call(self, callee: CallableType, args: list[Expression], context: Context) -> None:
         self.checker.expr_checker.check_call(

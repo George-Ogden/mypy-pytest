@@ -50,13 +50,17 @@ class NamesParser(CheckerWrapper):
         return self.parse_name_from_expression(expression)
 
     @abc.abstractmethod
-    def _fail_invalid_identifier(self, name: str, context: Context) -> None: ...
+    def _fail_invalid_identifier(self, name: str, context: Context) -> None:
+        raise NotImplementedError()
 
     @abc.abstractmethod
-    def _fail_keyword_identifier(self, name: str, context: Context) -> None: ...
+    def _fail_keyword_identifier(self, name: str, context: Context) -> None:
+        raise NotImplementedError()
 
     @abc.abstractmethod
-    def _fail_request_identifier(self, name: str, context: Context) -> None: ...
+    def _fail_request_identifier(self, name: str, context: Context) -> None:
+        raise NotImplementedError()
 
     @abc.abstractmethod
-    def _fail_unreadable_identifier(self, context: Context) -> None: ...
+    def _fail_unreadable_identifier(self, context: Context) -> None:
+        raise NotImplementedError()

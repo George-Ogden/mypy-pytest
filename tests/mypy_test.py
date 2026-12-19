@@ -6,12 +6,12 @@ import sys
 
 from inline_snapshot import external_file
 import mypy.api
-import pytest
+import pytest as pt
 
 TEST_FILES = list(filter(Path.exists, map(Path, glob("test_samples/**/*.py", recursive=True))))
 
 
-@pytest.mark.parametrize("filepath", TEST_FILES, ids=map(operator.attrgetter("stem"), TEST_FILES))
+@pt.mark.parametrize("filepath", TEST_FILES, ids=map(operator.attrgetter("stem"), TEST_FILES))
 def test_check_files(filepath: Path) -> None:
     sys.modules.pop("plugin", None)  # required for plugin to work correctly
     stdout, stderr, _exit_code = mypy.api.run(

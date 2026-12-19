@@ -15,7 +15,8 @@ class CheckerWrapper(abc.ABC):
     checker: TypeChecker
 
     @abc.abstractmethod
-    def __init__(self) -> None: ...
+    def __init__(self) -> None:
+        raise NotImplementedError()
 
     def fail(self, msg: str, *, context: Context, code: ErrorCode) -> None:
         self.checker.fail(msg, context=context, code=code)
