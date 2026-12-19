@@ -25,11 +25,12 @@ class RequestNode:
     scope: FixtureScope = FixtureScope.function
 
     @classmethod
-    def from_autouse_name(cls, name: str, module: Fullname, checker: TypeChecker) -> Self:
+    def from_autouse_name(cls, name: str, module: Fullname, checker: TypeChecker) -> Self | None:
+        """Returns `None` if the fixture was untyped - mypy does not save those properly."""
         for fixture in FixtureManager(checker).resolve_fixture(name, module):
             if fixture.autouse:
                 return cls.from_autouse(fixture)
-        raise AssertionError()
+        return None
 
     @classmethod
     def from_autouse(cls, fixture: Fixture) -> Self:
