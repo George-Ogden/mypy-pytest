@@ -108,9 +108,7 @@ class FixtureManager(CheckerWrapper):
     @functools.lru_cache  # ruff: ignore[cached-instance-method]
     def resolve_fixture(self, request_name: str, test_module: Fullname) -> list[Fixture]:
         fixtures = []
-        for module_name in itertools.chain(
-            self.resolution_sequence(test_module), self.default_fixture_module_names()
-        ):
+        for module_name in self.resolution_sequence(test_module):
             module_fullname: str | None = str(module_name) if module_name else None
             try:
                 module = None if module_fullname is None else self.checker.modules[module_fullname]
